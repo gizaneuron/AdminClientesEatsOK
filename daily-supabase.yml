@@ -1,0 +1,17 @@
+name: Daily Supabase Ping
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # 10:00 UTC diario (puedes cambiar)
+  workflow_dispatch: # permite ejecutarlo manual
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -X GET "${{ secrets.SUPABASE_URL }}/rest/v1/clients?select=id" \
+          -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+          -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
